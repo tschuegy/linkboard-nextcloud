@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.12.12] – 2026-12-05
+
+### Fixed
+- The Glances widget showed "HTTP 404" with Glances 5.0 (issue #24). Glances 5 serves its REST API only under `/api/5`, while Glances 4 serves it only under `/api/4`. The widget now tries `/api/5` first and falls back to `/api/4` on its own, so both Glances 4 and Glances 5 work without any setting.
+
 ## [1.12.11] – 2026-12-05
 
 ### Fixed
