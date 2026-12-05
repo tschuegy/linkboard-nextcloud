@@ -41,6 +41,11 @@ Notes for the Fritz!Box widget:
 - A box that runs no internet connection of its own — IP client mode, bridge mode, or cascaded behind another router — reports the WAN status `Unconfigured` on both interfaces and an uptime of `0`. All four values then stay at `—` and the tile names the reason underneath. That is the box's own answer, not a widget failure.
 - The **uptime is the connection uptime**, not the box's system uptime — the same "connected since" figure the box shows in its own UI. On PPPoE lines it resets whenever the provider renews the connection.
 
+Notes for the Glances widget:
+
+- Enter the Glances web server address as the service URL, e.g. `http://server1.home.arpa:61208` (Glances started with `-w`).
+- Glances 5 and Glances 4 are both supported. Glances 5 serves its REST API only under `/api/5`, Glances 4 only under `/api/4`; the widget tries `/api/5` first and falls back to `/api/4` on its own, so no setting is needed.
+
 Notes for the Immich widget:
 
 - The API key must belong to an **administrator account**. Immich serves the statistics endpoint the widget reads (`/api/server/statistics`) to admins only — an API key created on a regular account returns HTTP 403 even when every permission box is ticked.

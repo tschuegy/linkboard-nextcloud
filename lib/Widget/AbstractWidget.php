@@ -81,9 +81,9 @@ abstract class AbstractWidget {
      * Override this when a widget needs two-stage requests
      * (e.g. discover an ID first, then fetch data based on it).
      *
-     * A spec marked '_optional' may fail without failing the widget: the proxy
-     * appends an empty response in its place, which suits probing an upstream for
-     * a capability it may not have.
+     * A spec marked '_optional' (here or in buildRequests()) may fail without
+     * failing the widget: the proxy appends ['_probe_failure' => detail] in its
+     * place, which suits probing an upstream for a capability it may not have.
      *
      * @param  array  $responses  Responses from buildRequests()
      * @param  string $baseUrl    The service's base URL

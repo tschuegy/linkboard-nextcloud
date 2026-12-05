@@ -326,8 +326,9 @@ class WidgetProxyController extends ApiController {
      * - _session_login / _session_needs_cookie: Cookie-jar session auth (qBittorrent, Deluge, etc.)
      * - _*_login / _*_needs_token: Generic token auth (Kavita, PhotoPrism, Flood, etc.)
      * - _transmission_rpc: Transmission CSRF retry (409 → X-Transmission-Session-Id)
-     * - _optional: follow-up probe whose failure yields an empty response instead
-     *   of failing the widget (Fritz!Box: services a box may not implement)
+     * - _optional: probe whose failure yields a `_probe_failure` response instead
+     *   of failing the widget (Fritz!Box: services a box may not implement;
+     *   Glances: /api/5 vs /api/4)
      */
     private function fetchWidgetData(\OCA\LinkBoard\Widget\AbstractWidget $widget, ?string $baseUrl, array $config, bool $verifyTls, float $deadline): array {
         if ($widget->isLocal()) {
@@ -390,7 +391,17 @@ class WidgetProxyController extends ApiController {
                     continue;
                 }
 
-                $response = $this->executeRequest($spec, $useSession ? $cookieJar : null);
+                try {
+                    $response = $this->executeRequest($spec, $useSession ? $cookieJar : null);
+                } catch (WidgetRequestException $e) {
+                    if (empty($spec['_optional'])) {
+                        throw $e;
+                    }
+                    // Same contract as optional follow-ups: a probe for an API the
+                    // upstream may not serve (Glances 5 vs 4, issue #24).
+                    $responses[] = ['_probe_failure' => $e->getPublicDetail()];
+                    continue;
+                }
 
                 // Extract token from any *_login response
                 foreach ($spec as $key => $val) {
