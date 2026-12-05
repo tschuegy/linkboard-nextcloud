@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.12.11] – 2026-12-05
+
+### Fixed
+- The Jellyfin widget failed with "HTTP 401 Unauthorized" on newer Jellyfin servers even with a valid API key (issue #23). Newer Jellyfin versions no longer accept the legacy `X-Emby-Token` header by default. The widget now authenticates with the `Authorization: MediaBrowser Token="…"` header.
+
 ## [1.12.10] – 2026-11-09
 
 ### Fixed
