@@ -24,7 +24,9 @@ class JellyfinWidget extends AbstractWidget {
     public function buildRequests(string $baseUrl, array $config): array {
         return [[
             'url' => rtrim($baseUrl, '/') . '/Items/Counts',
-            'headers' => ['X-Emby-Token: ' . ($config['api_key'] ?? '')],
+            // Jellyfin 10.11+ disables legacy auth (X-Emby-Token, api_key query) by default;
+            // the MediaBrowser Authorization header works on all supported versions (issue #23).
+            'headers' => ['Authorization: MediaBrowser Token="' . ($config['api_key'] ?? '') . '"'],
         ]];
     }
 
