@@ -2,7 +2,7 @@
 
 [Back to README](README.md)
 
-LinkBoard ships with **136 built-in widgets** that display real-time data from self-hosted services. Each widget is configured per-service in the service editor. The table below lists every available widget, its internal ID, and the configuration fields it accepts.
+LinkBoard ships with **137 built-in widgets** that display real-time data from self-hosted services. Each widget is configured per-service in the service editor. The table below lists every available widget, its internal ID, and the configuration fields it accepts.
 
 ## How to configure a widget
 
@@ -52,6 +52,12 @@ Notes for the Immich widget:
 - The only permission the key needs is **`server.statistics`**. Everything else can be left unchecked.
 - Requires **Immich 1.118 or newer**. Older releases expose the statistics under `/api/server-info/…` and answer with HTTP 404.
 - The service URL is the plain Immich base URL — no `/api` suffix and no sub-path.
+
+Notes for the SiteWatcher widget:
+
+- Enter the address of a **public SiteWatcher status page** as the service URL, e.g. `https://monitoring.example.com/demo`. The tile then links to that status page, and the widget reads its JSON companion `<status page>/data?days=N`, which needs no token.
+- **Availability is historical**: the share of successful samples over the selected window (1, 7 or 30 days), labelled `Availability (1d)` etc. It is not a current health state. It is truncated, not rounded, so a window with any failure never reads `100%`.
+- A window without samples shows `Unknown`, not a percentage. A status page that is disabled or not public answers HTTP 404, which the tile shows as an error.
 
 ## Troubleshooting
 
@@ -179,6 +185,7 @@ A green status dot does **not** rule out an authentication problem: the status c
 | ruTorrent | `rutorrent` | `username` (required), `password` (required) | [ ] |
 | SABnzbd | `sabnzbd` | `api_key` (required) | [ ] |
 | Scrutiny | `scrutiny` | — | [ ] |
+| SiteWatcher | `sitewatcher` | `days` (optional: 1, 7 or 30; default 1) | [ ] |
 | Sonarr | `sonarr` | `api_key` (required) | [ ] |
 | Speedtest Tracker | `speedtesttracker` | `api_key` (optional) | [ ] |
 | Stash | `stash` | `api_key` (required) | [ ] |

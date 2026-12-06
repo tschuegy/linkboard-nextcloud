@@ -37,7 +37,7 @@ Inspired by [Gethomepage](https://gethomepage.dev), but deeply integrated into N
 - **Offline Notifications** – Nextcloud notifications when services go down, with configurable threshold and recovery alerts
 - **External Notification Channels** – 19 providers: Discord, Slack, Telegram, Matrix, Teams, Ntfy, Gotify, Pushover, E-Mail (SMTP), and more, with per-service overrides
 - **Hardened SMTP** – Correct STARTTLS and implicit TLS handling with validated destinations, bounded I/O, and support for ports 25, 465, 587, 1025, and 2525
-- **136 Built-in Widgets** – Real-time data from Proxmox, Patchman, Immich, Uptime Kuma, and 130+ more; plus an inline-editable Table widget ([full list](WIDGETS.md))
+- **137 Built-in Widgets** – Real-time data from Proxmox, Patchman, Immich, Uptime Kuma, and 130+ more; plus an inline-editable Table widget ([full list](WIDGETS.md))
 - **Hardened Widget Proxy** – Request URLs and upstream error details are not exposed; batch loads are paginated, time-bounded, rate-limited, deduplicated, and briefly cached
 - **System Resources** – Monitor CPU, memory, disk usage, uptime, and CPU temperature with progress bars
 - **Category Spacers** – Decorative separator categories with multiple styles (solid, dashed, dotted, dots, stars, and more)
@@ -226,7 +226,7 @@ linkboard/
 │   ├── Controller/    # REST API controllers
 │   ├── Db/            # Entity & mapper classes
 │   ├── Service/       # Business logic
-│   ├── Widget/        # 136 widget definitions
+│   ├── Widget/        # 137 widget definitions
 │   └── Migration/     # Database migrations
 ├── src/               # Vue.js frontend
 │   ├── components/    # Vue components

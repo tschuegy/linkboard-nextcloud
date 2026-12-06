@@ -156,6 +156,7 @@ use OCA\LinkBoard\Widget\Widgets\KarakeepWidget;
 use OCA\LinkBoard\Widget\Widgets\GameDigWidget;
 use OCA\LinkBoard\Widget\Widgets\MinecraftWidget;
 use OCA\LinkBoard\Widget\Widgets\ArcaneWidget;
+use OCA\LinkBoard\Widget\Widgets\SiteWatcherWidget;
 use OCA\LinkBoard\Widget\Widgets\ResourcesWidget;
 use OCA\LinkBoard\Widget\Widgets\TableWidget;
 
@@ -324,6 +325,7 @@ class WidgetRegistry {
         $this->register(new GameDigWidget());
         $this->register(new MinecraftWidget());
         $this->register(new ArcaneWidget());
+        $this->register(new SiteWatcherWidget());
         // Local widgets
         $this->register(new ResourcesWidget());
         $this->register(new TableWidget());
