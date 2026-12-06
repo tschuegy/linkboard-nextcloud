@@ -1,6 +1,6 @@
 {
     "name": "linkboard",
-    "version": "1.12.12",
+    "version": "1.13.0",
     "description": "Personal service dashboard for Nextcloud",
     "private": true,
     "scripts": {

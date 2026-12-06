@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.13.0] – 2026-12-06
+
+### Added
+- New **SiteWatcher** widget (discussion #25). Enter the address of a public SiteWatcher status page as the service URL; the widget reads its JSON at `<status page>/data` without a token and shows the availability over the last 1, 7 or 30 days, the number of failed checks and the number of samples. The availability is labelled with its time window, so it is not mistaken for a current health state. A window without samples shows "Unknown", and the percentage is never rounded up to 100% when checks failed.
+
 ## [1.12.12] – 2026-12-05
 
 ### Fixed
