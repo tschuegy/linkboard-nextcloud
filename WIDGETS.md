@@ -185,7 +185,7 @@ A green status dot does **not** rule out an authentication problem: the status c
 | ruTorrent | `rutorrent` | `username` (required), `password` (required) | [ ] |
 | SABnzbd | `sabnzbd` | `api_key` (required) | [ ] |
 | Scrutiny | `scrutiny` | — | [ ] |
-| SiteWatcher | `sitewatcher` | `days` (optional: 1, 7 or 30; default 1) | [ ] |
+| SiteWatcher | `sitewatcher` | `days` (optional: 1, 7 or 30; default 1) | [x] |
 | Sonarr | `sonarr` | `api_key` (required) | [ ] |
 | Speedtest Tracker | `speedtesttracker` | `api_key` (optional) | [ ] |
 | Stash | `stash` | `api_key` (required) | [ ] |
