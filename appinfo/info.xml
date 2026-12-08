@@ -3,7 +3,9 @@
       xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
     <id>linkboard</id>
     <name>LinkBoard</name>
+    <name lang="ru">LinkBoard</name>
     <summary>Personal service dashboard inspired by Gethomepage</summary>
+    <summary lang="ru">Личная панель сервисов в Nextcloud</summary>
     <description><![CDATA[
 **LinkBoard** – A beautiful, customizable service dashboard for your homelab.
 
@@ -24,29 +26,37 @@ and access everything from within Nextcloud.
 
 Each user gets their own personal dashboard – up to 500 services.
     ]]></description>
+    <description lang="ru">Собирает ссылки на сервисы в одном месте. Позволяет распределять ссылки по категориям, настраивать вид карточек, проверять доступность сервисов и показывать данные от подключённых виджетов.</description>
     <version>1.13.0</version>
     <licence>AGPL-3.0-or-later</licence>
     <author>Andreas Busslinger</author>
     <namespace>LinkBoard</namespace>
-    <category>dashboard</category>
-    <category>tools</category>
-    <bugs>https://github.com/tschuegy/linkboard-nextcloud/issues</bugs>
-    <repository type="git">https://github.com/tschuegy/linkboard-nextcloud</repository>
-    <donation title="Donate to support LinkBoard" type="paypal">https://paypal.me/linkboard</donation>
-    <website>https://github.com/tschuegy/linkboard-nextcloud</website>
     <documentation>
         <user>https://github.com/tschuegy/linkboard-nextcloud#readme</user>
     </documentation>
+    <category>dashboard</category>
+    <category>tools</category>
+    <website>https://github.com/tschuegy/linkboard-nextcloud</website>
     <discussion>https://github.com/tschuegy/linkboard-nextcloud/discussions</discussion>
+    <bugs>https://github.com/tschuegy/linkboard-nextcloud/issues</bugs>
+    <repository type="git">https://github.com/tschuegy/linkboard-nextcloud</repository>
     <screenshot>https://raw.githubusercontent.com/tschuegy/linkboard-nextcloud/main/img/screenshots/screenshot_GUI.png</screenshot>
     <screenshot>https://raw.githubusercontent.com/tschuegy/linkboard-nextcloud/main/img/screenshots/screenshot_Settings.png</screenshot>
     <screenshot>https://raw.githubusercontent.com/tschuegy/linkboard-nextcloud/main/img/screenshots/screenshot_Settings2.png</screenshot>
     <screenshot>https://raw.githubusercontent.com/tschuegy/linkboard-nextcloud/main/img/screenshots/screenshot_StatusOverview.png</screenshot>
     <screenshot>https://raw.githubusercontent.com/tschuegy/linkboard-nextcloud/main/img/screenshots/screenshot_StatusSingle.png</screenshot>
+    <donation title="Donate to support LinkBoard" type="paypal">https://paypal.me/linkboard</donation>
     <dependencies>
-        <nextcloud min-version="32" max-version="35"/>
         <php min-version="8.2" max-version="8.5"/>
+        <nextcloud min-version="32" max-version="35"/>
     </dependencies>
+    <background-jobs>
+        <job>OCA\LinkBoard\BackgroundJob\StatusCheckJob</job>
+    </background-jobs>
+    <settings>
+        <admin>OCA\LinkBoard\Settings\Admin</admin>
+        <admin-section>OCA\LinkBoard\Settings\AdminSection</admin-section>
+    </settings>
     <navigations>
         <navigation>
             <name>LinkBoard</name>
@@ -55,11 +65,4 @@ Each user gets their own personal dashboard – up to 500 services.
             <order>10</order>
         </navigation>
     </navigations>
-    <background-jobs>
-        <job>OCA\LinkBoard\BackgroundJob\StatusCheckJob</job>
-    </background-jobs>
-    <settings>
-        <admin>OCA\LinkBoard\Settings\Admin</admin>
-        <admin-section>OCA\LinkBoard\Settings\AdminSection</admin-section>
-    </settings>
 </info>
