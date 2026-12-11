@@ -4,10 +4,15 @@
  *
  * Usage: node scripts/generate-l10n.mjs
  *
+ * Existing l10n/*.json entries are preserved: the generator never removes a
+ * key or overwrites a translation, it only adds missing source strings
+ * (English placeholder unless a translation is defined below) and replaces
+ * English placeholders with translations defined below.
+ *
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-import { writeFileSync, mkdirSync } from 'fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs'
 import { join, dirname } from 'path'
 import { fileURLToPath } from 'url'
 
@@ -224,6 +229,125 @@ const sourceStrings = [
 	'Invalid JSON',
 	'Import failed: %s',
 	'Maximum number of services reached (%s)',
+	'New tab',
+	'Same tab',
+	'Per service',
+	'LinkBoard',
+	'Restrict app to groups',
+	'If no groups are selected, LinkBoard is available to all users.',
+	'Allowed groups',
+	'Search groups…',
+	'No groups found',
+	'Status check interval',
+	'{n} minutes',
+	'Saving…',
+	'Settings saved',
+	'Global LinkBoard',
+	'Show a global LinkBoard for all users',
+	'Select a user whose LinkBoard will be displayed to all users. Only admins can edit this board.',
+	'Select user…',
+	'{n} categories',
+	'No boards found',
+	'These settings apply to all users.',
+	'Administration',
+	'Save admin settings',
+	'Widget data fetch failed: TLS certificate could not be verified (%s)',
+	'TLS certificate could not be verified (self-signed or expired?)',
+	'An administrator can allow per-service exceptions in the LinkBoard admin settings.',
+	'Enable "Ignore TLS certificate errors for this service" in the service settings.',
+	'TLS handshake failed',
+	'Connection timed out',
+	'Connection refused or host unreachable',
+	'Host name could not be resolved',
+	'TLS certificates are verified. If this service uses a self-signed certificate, an administrator must first allow per-service exceptions in the LinkBoard admin settings.',
+	'Ignore TLS certificate errors for this service',
+	'Enforce TLS certificate verification for all services',
+	'TLS certificate verification',
+	'When disabled, users can ignore TLS certificate errors for individual services.',
+	'%1$s has been offline for %2$s consecutive checks',
+	'%1$s is back online',
+	'Add column',
+	'Add notification channel',
+	'Add row',
+	'Auto-arrange cards',
+	'Automatic (detect from background)',
+	'CPU',
+	'Card background',
+	'Card background color',
+	'Category font color',
+	'Category type',
+	'Channel name',
+	'Chat platforms',
+	'Check for updates',
+	'Choose color',
+	'Default',
+	'Description font color',
+	'Disk paths (one per line)',
+	'Display',
+	'E-Mail',
+	'Edit notification channel',
+	'Edit the table directly on the card.',
+	'Enabled',
+	'Failed to move category',
+	'Failed to update layout',
+	'Flat',
+	'Font colors',
+	'Glass',
+	'Grid columns',
+	'Header',
+	'Header button font color',
+	'Import payload too large',
+	'Invalid file type. Allowed: PNG, JPEG, WebP, GIF, ICO',
+	'Invalid format',
+	'Items per row',
+	'Lock layout',
+	'Memory',
+	'Minimum height (rows)',
+	'New column',
+	'New version available: {version}',
+	'Nextcloud notifications',
+	'No table data',
+	'None (top-level)',
+	'Notification channels',
+	'Notifications',
+	'Notify when service comes back online',
+	'Offline alert after consecutive failed checks',
+	'Parent category',
+	'Provider',
+	'Push services',
+	'Really delete notification channel "%1$s"?',
+	'Remove column',
+	'Remove row',
+	'Resources',
+	'Responsive column adjustment',
+	'Row height (px)',
+	'Run status checks in parallel',
+	'Service font color',
+	'Show CPU temperature',
+	'Show CPU usage',
+	'Show memory usage',
+	'Show scrollbar',
+	'Show status history bars on cards',
+	'Show uptime',
+	'Solid (opaque)',
+	'Spacer',
+	'Spacer style',
+	'Status bar opacity',
+	'Status check timeout (per check)',
+	'Temperature unit',
+	'Test',
+	'Test failed: %s',
+	'Test successful',
+	'Title font color',
+	'Transparent',
+	'Universal',
+	'Unlock layout',
+	'Version {version}',
+	'Widget label font color',
+	'Widget value font color',
+	'avg {ms} ms · max {max} ms · {time}',
+	'e.g. proxmox.png, mdi-cloud or mdiCloud',
+	'of {total}',
 ]
 
 // ─── Translations per language ───────────────────────────────────────
@@ -1974,6 +2098,14 @@ const allLocales = Object.keys(pluralForms)
 // ─── Generate files ─────────────────────────────────────────────────
 mkdirSync(L10N_DIR, { recursive: true })
 
+function readExistingTranslations(locale) {
+	const file = join(L10N_DIR, locale + '.json')
+	if (!existsSync(file)) {
+		return {}
+	}
+	return JSON.parse(readFileSync(file, 'utf8')).translations ?? {}
+}
+
 let generatedCount = 0
 
 for (const locale of allLocales) {
@@ -1996,7 +2128,19 @@ for (const locale of allLocales) {
 		}
 	}
 
-	// Explicit translation maps may lag behind newly added source strings.
+	// The l10n/ files are the source of truth: strings are also added and
+	// translated there directly. Never drop or overwrite an existing entry;
+	// only replace English placeholders with a known translation and fill
+	// in source strings that are still missing.
+	const existing = readExistingTranslations(locale)
+	const merged = { ...existing }
+	for (const [key, value] of Object.entries(trans)) {
+		if (!Object.hasOwn(merged, key) || (merged[key] === key && value !== key)) {
+			merged[key] = value
+		}
+	}
+	trans = merged
+
 	// Keep every locale complete by using the English source as placeholder.
 	for (const sourceString of sourceStrings) {
 		if (!Object.hasOwn(trans, sourceString)) {

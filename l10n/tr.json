@@ -234,7 +234,26 @@
     "Widget value font color": "Widget value font color",
     "avg {ms} ms · max {max} ms · {time}": "avg {ms} ms · max {max} ms · {time}",
     "e.g. proxmox.png, mdi-cloud or mdiCloud": "e.g. proxmox.png, mdi-cloud or mdiCloud",
-    "of {total}": "of {total}"
+    "of {total}": "of {total}",
+    "LinkBoard": "LinkBoard",
+    "Restrict app to groups": "Restrict app to groups",
+    "If no groups are selected, LinkBoard is available to all users.": "If no groups are selected, LinkBoard is available to all users.",
+    "Allowed groups": "Allowed groups",
+    "Search groups…": "Search groups…",
+    "No groups found": "No groups found",
+    "Status check interval": "Status check interval",
+    "{n} minutes": "{n} minutes",
+    "Saving…": "Saving…",
+    "Settings saved": "Settings saved",
+    "Global LinkBoard": "Global LinkBoard",
+    "Show a global LinkBoard for all users": "Show a global LinkBoard for all users",
+    "Select a user whose LinkBoard will be displayed to all users. Only admins can edit this board.": "Select a user whose LinkBoard will be displayed to all users. Only admins can edit this board.",
+    "Select user…": "Select user…",
+    "{n} categories": "{n} categories",
+    "No boards found": "No boards found",
+    "These settings apply to all users.": "These settings apply to all users.",
+    "Administration": "Administration",
+    "Save admin settings": "Save admin settings"
   },
   "pluralForm": "nplurals=2; plural=(n > 1);"
 }
