@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.13.1] – 2026-12-11
+
+### Changed
+- Updated Russian translation (discussion #26, contributed by @korsun009): 19 missing texts added and 110 texts corrected or translated, so the Russian interface is now fully translated. The app store listing now also has a Russian name, summary and description.
+- The elements of `appinfo/info.xml` are now in the order required by the Nextcloud app schema.
+
+### Fixed
+- 19 texts of the admin settings were missing from most translation files. They are now present in all languages (as English placeholders where no translation exists yet).
+- The translation generator script (`scripts/generate-l10n.mjs`) no longer removes or overwrites existing translations when it is run, and it now knows all current source strings.
+
 ## [1.13.0] – 2026-12-06
 
 ### Added
